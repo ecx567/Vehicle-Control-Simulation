@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulación Control de Vehículos</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>Vehicle Control</h1>
+                <p class="subtitle">Sistema de Simulación</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="sidebar-item" data-tab="selector" title="Selector de Vehículos">
+                    <span class="sidebar-icon">🚗</span>
+                    <span class="sidebar-label">Vehículos</span>
+                </button>
+                <button class="sidebar-item active" data-tab="locks" title="Cerraduras">
+                    <span class="sidebar-icon">🔒</span>
+                    <span class="sidebar-label">Cerraduras</span>
+                </button>
+                <button class="sidebar-item" data-tab="battery" title="Batería/Combustible">
+                    <span class="sidebar-icon">🔋</span>
+                    <span class="sidebar-label">Energía</span>
+                </button>
+                <button class="sidebar-item" data-tab="temperature" title="Temperatura">
+                    <span class="sidebar-icon">🌡️</span>
+                    <span class="sidebar-label">Clima</span>
+                </button>
+                <button class="sidebar-item" data-tab="systems" title="Sistemas">
+                    <span class="sidebar-icon">⚙️</span>
+                    <span class="sidebar-label">Sistemas</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="vehicle-info" id="currentVehicleInfo">
+                    <span class="vehicle-type">Coche</span>
+                    <span class="vehicle-status">Activo</span>
+                </div>
+                <div class="time-display">
+                    <span id="time">11:25</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h2 class="current-section" id="sectionTitle">Control de Cerraduras</h2>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Estado</span>
+                        <span class="stat-value" id="vehicleStatus">Óptimo</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Temperatura</span>
+                        <span class="stat-value">29°C</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-wrapper">
+                <div class="vehicle-display-container">
+                    <!-- Vehicle SVG Display -->
+                    <div class="vehicle-svg-wrapper" id="vehicleDisplay">
+                        <!-- SVG will be dynamically loaded here -->
+                    </div>
+
+                    <!-- Lock Controls for Car -->
+                    <div class="door-locks" id="doorLocks">
+                        <button class="door-lock left" data-position="left">
+                            <svg class="lock-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6z"/>
+                            </svg>
+                            <span class="lock-label">Izquierda</span>
+                        </button>
+                        <button class="door-lock right" data-position="right">
+                            <svg class="lock-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6z"/>
+                            </svg>
+                            <span class="lock-label">Derecha</span>
+                        </button>
+                        <button class="door-lock top" data-position="bonnet">
+                            <svg class="lock-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6z"/>
+                            </svg>
+                            <span class="lock-label">Capó</span>
+                        </button>
+                        <button class="door-lock bottom" data-position="trunk">
+                            <svg class="lock-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6z"/>
+                            </svg>
+                            <span class="lock-label">Maletero</span>
+                        </button>
+                    </div>
+
+                    <!-- Battery Status -->
+                    <div class="battery-status hidden" id="batteryStatus">
+                        <div class="battery-content">
+                            <div class="battery-visual">
+                                <svg class="battery-svg" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="10" y="20" width="160" height="60" rx="10" fill="none" stroke="#53F9FF" stroke-width="3"/>
+                                    <rect x="170" y="35" width="20" height="30" rx="5" fill="#53F9FF"/>
+                                    <rect x="15" y="25" width="0" height="50" fill="#53F9FF" class="battery-fill">
+                                        <animate attributeName="width" from="0" to="150" dur="2s" fill="freeze"/>
+                                    </rect>
+                                </svg>
+                            </div>
+                            <h2 class="range">220 mi</h2>
+                            <p class="percentage">62%</p>
+                            <div class="spacer"></div>
+                            <p class="status-label">CARGANDO</p>
+                            <p class="time-remaining">18 min restantes</p>
+                            <div class="battery-stats">
+                                <div class="stat">
+                                    <span class="label">Velocidad</span>
+                                    <span class="value">22 mi/hr</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="label">Voltaje</span>
+                                    <span class="value">232 v</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Temperature Control -->
+                    <div class="temperature-control hidden" id="temperatureControl">
+                        <div class="temp-content">
+                            <div class="temp-mode-selector">
+                                <button class="temp-btn active" data-mode="cool">
+                                    <svg class="temp-icon" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M22 11h-4.17l3.24-3.24-1.41-1.42L15 11h-2V9l4.66-4.66-1.42-1.41L13 6.17V2h-2v4.17L7.76 2.93 6.34 4.34 11 9v2H9L4.34 6.34 2.93 7.76 6.17 11H2v2h4.17l-3.24 3.24 1.41 1.42L9 13h2v2l-4.66 4.66 1.42 1.41L11 17.83V22h2v-4.17l3.24 3.24 1.42-1.41L13 15v-2h2l4.66 4.66 1.41-1.42L17.83 13H22v-2z"/>
+                                    </svg>
+                                    <span class="temp-label">Frío</span>
+                                </button>
+                                <button class="temp-btn" data-mode="heat">
+                                    <svg class="temp-icon" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/>
+                                    </svg>
+                                    <span class="temp-label">Calor</span>
+                                </button>
+                            </div>
+                            <div class="temp-display">
+                                <button class="temp-arrow up">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M7 14l5-5 5 5z"/>
+                                    </svg>
+                                </button>
+                                <div class="temp-value">29°C</div>
+                                <button class="temp-arrow down">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M7 10l5 5 5-5z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="current-temp">
+                                <p class="label">TEMPERATURA ACTUAL</p>
+                                <div class="temp-info">
+                                    <div class="inside-temp">
+                                        <span>INTERIOR</span>
+                                        <span class="value">20°C</span>
+                                    </div>
+                                    <div class="outside-temp">
+                                        <span>EXTERIOR</span>
+                                        <span class="value">35°C</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glow-effect" id="glowEffect"></div>
+                    </div>
+
+                    <!-- Tire/System Monitoring -->
+                    <div class="system-monitor hidden" id="systemMonitor">
+                        <div class="monitor-grid">
+                            <!-- Will be dynamically populated based on vehicle type -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Info Panel -->
+                <div class="info-panel" id="infoPanel">
+                    <h3>Información del Vehículo</h3>
+                    <div class="info-content">
+                        <div class="info-item">
+                            <span class="info-label">Modelo</span>
+                            <span class="info-value vehicle-model">Tesla Model S</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Año</span>
+                            <span class="info-value vehicle-year">2025</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Estado</span>
+                            <span class="info-value vehicle-status status-ok">Óptimo</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Batería</span>
+                            <span class="info-value">62%</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Autonomía</span>
+                            <span class="info-value">220 mi</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Temperatura</span>
+                            <span class="info-value">29°C</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Vehicle Selector Modal -->
+        <div class="vehicle-selector-modal hidden" id="vehicleSelector">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <button class="close-modal-btn" aria-label="Cerrar">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+                <h2>Seleccionar Vehículo</h2>
+                <p class="modal-subtitle">Elige el tipo de vehículo que deseas controlar</p>
+                <div class="vehicle-grid">
+                    <button class="vehicle-card active" data-vehicle="car">
+                        <div class="vehicle-card-icon">🚗</div>
+                        <div class="vehicle-card-content">
+                            <h3 class="vehicle-name">Coche Eléctrico</h3>
+                            <p class="vehicle-model">Tesla Model S</p>
+                            <div class="vehicle-badge">Eléctrico</div>
+                        </div>
+                        <div class="vehicle-card-glow"></div>
+                    </button>
+                    <button class="vehicle-card" data-vehicle="helicopter">
+                        <div class="vehicle-card-icon">🚁</div>
+                        <div class="vehicle-card-content">
+                            <h3 class="vehicle-name">Helicóptero</h3>
+                            <p class="vehicle-model">Bell 407 GXi</p>
+                            <div class="vehicle-badge">Aviación</div>
+                        </div>
+                        <div class="vehicle-card-glow"></div>
+                    </button>
+                    <button class="vehicle-card" data-vehicle="plane">
+                        <div class="vehicle-card-icon">✈️</div>
+                        <div class="vehicle-card-content">
+                            <h3 class="vehicle-name">Avión Comercial</h3>
+                            <p class="vehicle-model">Boeing 787</p>
+                            <div class="vehicle-badge">Comercial</div>
+                        </div>
+                        <div class="vehicle-card-glow"></div>
+                    </button>
+                    <button class="vehicle-card" data-vehicle="boat">
+                        <div class="vehicle-card-icon">⛵</div>
+                        <div class="vehicle-card-content">
+                            <h3 class="vehicle-name">Yate</h3>
+                            <p class="vehicle-model">Sunseeker 74</p>
+                            <div class="vehicle-badge">Náutico</div>
+                        </div>
+                        <div class="vehicle-card-glow"></div>
+                    </button>
+                    <button class="vehicle-card" data-vehicle="cruise">
+                        <div class="vehicle-card-icon">🚢</div>
+                        <div class="vehicle-card-content">
+                            <h3 class="vehicle-name">Crucero</h3>
+                            <p class="vehicle-model">Quantum Class</p>
+                            <div class="vehicle-badge">Lujo</div>
+                        </div>
+                        <div class="vehicle-card-glow"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js" type="module"></script>
+    <script src="js/vehicleController.js" type="module"></script>
+    <script src="js/animations.js" type="module"></script>
+</body>
+</html>
